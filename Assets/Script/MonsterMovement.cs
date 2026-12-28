@@ -11,6 +11,8 @@ public class MonsterMovement : MonoBehaviour
     private Player_control Pc; //PlayerControl
     private NavMeshHit hit;
     private MonsterState currentState = MonsterState.None;
+
+    private bool Waiting = false;
     public enum MonsterState
 {
     None,
@@ -34,16 +36,24 @@ public class MonsterMovement : MonoBehaviour
 
     void Wander()
     {
-        randomPos = transform.position + UnityEngine.Random.insideUnitSphere * 20f;
-        if (NavMesh.SamplePosition(randomPos, out hit, 20f, NavMesh.AllAreas))
+        bool foundPath = false;
+        while (!foundPath)
         {
-            agent.SetDestination(hit.position);
+            randomPos = transform.position + UnityEngine.Random.insideUnitSphere * 20f;
+            if (NavMesh.SamplePosition(randomPos, out hit, 2f, NavMesh.AllAreas))
+            {
+                Waiting = false;
+                foundPath = true;
+                Debug.Log("Wandering");
+                agent.SetDestination(hit.position);
+            }
         }
     }
 
     void Wait()
     {
-        StartCoroutine(WaitAndRun(3f)); // Starts 3 seconds counter
+        Debug.Log("Waiting");
+        StartCoroutine(WaitAndRun(1f)); // Starts 3 seconds counter
     }
 
     private IEnumerator WaitAndRun(float delay) //Wtf is this
@@ -76,12 +86,15 @@ public class MonsterMovement : MonoBehaviour
     void Update()
     {
         FacePlayer();
-        //Listen();
+        Listen();
         
-        if (!agent.pathPending)
+        if (!agent.pathPending &&
+            agent.hasPath &&
+            agent.remainingDistance <= agent.stoppingDistance &&
+            !Waiting)
         {
             Wait();
+            Waiting = true;
         }
-        Debug.Log("MonsterState: "+currentState);
     }
 }
