@@ -935,10 +935,10 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 
+  cloudProjectId: 39f9f47d-f899-4c71-923e-a8fd2dd03897
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: 
+  projectName: MonsterAI
   organizationId: 
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
