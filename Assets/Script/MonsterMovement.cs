@@ -10,26 +10,16 @@ public class MonsterMovement : MonoBehaviour
     private GameObject player;
     private Player_control Pc; //PlayerControl
     private NavMeshHit hit;
-    private MonsterState currentState = MonsterState.None;
-
     private bool Waiting = false;
-    public enum MonsterState
-{
-    None,
-    Wandering,
-    Investigating,
-    Waiting
-}
 
     void FacePlayer()
     {
         if (Camera.main) 
         {
 		Transform cameraTransform = Camera.main.transform;
-        Vector3 camPos = cameraTransform.position; //Didnt
-        camPos.y = transform.position.y; //Make this
-        cameraTransform.position = camPos; //Part
-		transform.LookAt(cameraTransform);
+        Vector3 camPos = cameraTransform.transform.position;
+        camPos.y = transform.position.y;
+		transform.LookAt(camPos);
 		if (isReverse) transform.forward *= -1;
 	    }
     }
@@ -70,7 +60,6 @@ public class MonsterMovement : MonoBehaviour
         if (Pc.Walking && distance <= 20f)
         {
             agent.SetDestination(playerPos);
-            currentState = MonsterState.Investigating;
         }
     }
 
@@ -80,7 +69,7 @@ public class MonsterMovement : MonoBehaviour
         player = GameObject.Find("Player");
         Pc = player.GetComponent<Player_control>();
         Wander();
-        currentState = MonsterState.Wandering;
+
     }
 
     void Update()
