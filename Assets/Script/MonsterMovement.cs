@@ -34,7 +34,6 @@ public class MonsterMovement : MonoBehaviour
             {
                 Waiting = false;
                 foundPath = true;
-                Debug.Log("Wandering");
                 agent.SetDestination(hit.position);
             }
         }
@@ -42,7 +41,6 @@ public class MonsterMovement : MonoBehaviour
 
     void Wait()
     {
-        Debug.Log("Waiting");
         StartCoroutine(WaitAndRun(1f)); // Starts 3 seconds counter
     }
 
